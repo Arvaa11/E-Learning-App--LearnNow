@@ -1,4 +1,18 @@
 import type { Course } from '../types';
+import { resolveCourseImage } from './courseImages';
+
+export const FALLBACK_COURSE_IMAGE = '/courses/fallback.jpg';
+
+/**
+ * Drop your own pictures inside `public/courses/` and update the filenames below.
+ */
+export const MOCK_COURSE_IMAGE_URLS: Record<string, string> = {
+  'ai-agents-101': '/courses/ai-agents.jpg',
+  'react-ts-arch': '/courses/react-ts.jpg',
+  'data-analytics-py': '/courses/data-analytics.jpg',
+  'design-systems-figma': '/courses/design-systems.jpg',
+  'ai-product-strategy': '/courses/ai-product.jpg',
+};
 
 export const MOCK_COURSES: Course[] = [
   {
@@ -13,11 +27,12 @@ export const MOCK_COURSES: Course[] = [
     originalPrice: 129,
     isBestSeller: true,
     isTrending: true,
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
+    image: MOCK_COURSE_IMAGE_URLS['ai-agents-101'],
     duration: '8 Weeks',
     level: 'Intermediate',
     createdAt: '2026-10-01',
-    description: 'Design, evaluate, and deploy production AI agents with tool calling, RAG pipelines, and guardrails.',
+    description:
+      'Design, evaluate, and deploy production AI agents with tool calling, RAG pipelines, and guardrails.',
     outcomes: [
       'Architect multi-step reasoning agents with structured outputs',
       'Build hybrid vector + keyword retrieval pipelines',
@@ -62,11 +77,12 @@ export const MOCK_COURSES: Course[] = [
     originalPrice: 99,
     isBestSeller: true,
     isTrending: true,
-    image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=80',
+    image: MOCK_COURSE_IMAGE_URLS['react-ts-arch'],
     duration: '6 Weeks',
     level: 'Intermediate',
     createdAt: '2026-09-15',
-    description: 'Master scalable frontend engineering with TanStack Query, Zustand, URL-synced state, and code splitting.',
+    description:
+      'Master scalable frontend engineering with TanStack Query, Zustand, URL-synced state, and code splitting.',
     outcomes: [
       'Model complex domain state with strict TypeScript generics',
       'Eliminate waterfalls using TanStack Query caching & prefetching',
@@ -100,11 +116,12 @@ export const MOCK_COURSES: Course[] = [
     originalPrice: 89,
     isBestSeller: false,
     isTrending: true,
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+    image: MOCK_COURSE_IMAGE_URLS['data-analytics-py'],
     duration: '5 Weeks',
     level: 'Beginner',
     createdAt: '2026-11-05',
-    description: 'Turn messy operational tables into executive dashboards, cohort metrics, and forecasting models.',
+    description:
+      'Turn messy operational tables into executive dashboards, cohort metrics, and forecasting models.',
     outcomes: [
       'Clean and validate tabular datasets with reproducible pipelines',
       'Compute retention cohorts and unit economics accurately',
@@ -137,11 +154,12 @@ export const MOCK_COURSES: Course[] = [
     originalPrice: 110,
     isBestSeller: true,
     isTrending: false,
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80',
+    image: MOCK_COURSE_IMAGE_URLS['design-systems-figma'],
     duration: '4 Weeks',
     level: 'Beginner',
     createdAt: '2026-08-20',
-    description: 'Bridge Figma tokens and React components with WCAG contrast, fluid spacing, and motion choreography.',
+    description:
+      'Bridge Figma tokens and React components with WCAG contrast, fluid spacing, and motion choreography.',
     outcomes: [
       'Structure semantic design tokens for light and dark modes',
       'Design responsive grids with generous negative space',
@@ -174,11 +192,12 @@ export const MOCK_COURSES: Course[] = [
     originalPrice: 79,
     isBestSeller: false,
     isTrending: true,
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+    image: MOCK_COURSE_IMAGE_URLS['ai-product-strategy'],
     duration: '4 Weeks',
     level: 'Beginner',
     createdAt: '2026-11-20',
-    description: 'Validate AI workflows, price usage-based tiers, and measure real customer retention.',
+    description:
+      'Validate AI workflows, price usage-based tiers, and measure real customer retention.',
     outcomes: [
       'Scope high-ROI automation use cases',
       'Model gross margins under variable inference costs',
@@ -215,7 +234,10 @@ export async function fetchCoursesPage(params: FetchCoursesParams): Promise<{
 }> {
   await new Promise((r) => setTimeout(r, 450));
 
-  let filtered = [...MOCK_COURSES];
+  let filtered = MOCK_COURSES.map((course) => ({
+    ...course,
+    image: resolveCourseImage(course.id, course.image || FALLBACK_COURSE_IMAGE),
+  }));
 
   if (params.category && params.category !== 'All') {
     filtered = filtered.filter((c) => c.category === params.category);
@@ -229,7 +251,9 @@ export async function fetchCoursesPage(params: FetchCoursesParams): Promise<{
         c.subfield.toLowerCase().includes(term)
     );
   }
-  filtered = filtered.filter((c) => c.price <= params.maxPrice && c.rating >= params.minRating);
+  filtered = filtered.filter(
+    (c) => c.price <= params.maxPrice && c.rating >= params.minRating
+  );
 
   switch (params.sort) {
     case 'newest':

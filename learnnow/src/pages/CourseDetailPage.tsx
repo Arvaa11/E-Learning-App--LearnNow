@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -17,6 +17,8 @@ import {
   Layers,
   Wrench,
   BookOpen,
+  Quote,
+  HelpCircle,
 } from 'lucide-react';
 import { MOCK_COURSES } from '../api/coursesApi';
 import { useAppStore } from '../store/useAppStore';
@@ -63,16 +65,82 @@ const CATEGORY_TOOLS: Record<string, string[]> = {
   Business: ['Notion', 'SQL Dashboards', 'A/B Calculators', 'Loom'],
 };
 
+const COURSE_TESTIMONIALS = [
+  {
+    name: 'Bilal Ahmed',
+    role: 'Senior Software Engineer',
+    rating: '5.0',
+    quote:
+      'The weekly breakdown and practical labs made it easy to apply every concept straight to our production codebase.',
+  },
+  {
+    name: 'Hina Siddiqui',
+    role: 'Product Manager',
+    rating: '4.9',
+    quote:
+      'Clear structure, zero fluff, and realistic trade-offs. I finished the modules over two weekends and felt immediately sharper.',
+  },
+  {
+    name: 'Omar Farooq',
+    role: 'Full-Stack Developer',
+    rating: '5.0',
+    quote:
+      'Having concise lectures paired with concrete outcomes gave me the confidence to ship our new architecture on schedule.',
+  },
+];
+
+const COURSE_FAQS = [
+  {
+    question: 'Do I need prior experience before enrolling?',
+    answer:
+      'Check the Level badge at the top of the page. Beginners can start with foundational weeks, while intermediate tracks assume basic familiarity with the core tools listed above.',
+  },
+  {
+    question: 'How long do I have access to the course materials?',
+    answer:
+      'Once enrolled, you get ongoing access to the syllabus structure, notes, and future curriculum updates on both desktop and mobile.',
+  },
+  {
+    question: 'Are projects and quizzes included?',
+    answer:
+      'Yes. Each track includes hands-on labs, structured weekly modules, and review checkpoints so you can verify your understanding as you go.',
+  },
+  {
+    question: 'Can I switch between courses or browse the full catalog anytime?',
+    answer:
+      'Yes—use the breadcrumb links or "Browse full catalog" below to explore other tracks, filter by rating or price, and compare syllabi.',
+  },
+];
+
 export const CourseDetailPage: React.FC = () => {
   const { courseId } = useParams();
   const addToCart = useAppStore((s) => s.addToCart);
   const language = useAppStore((s) => s.language);
   const [openWeek, setOpenWeek] = useState<number | null>(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const course = useMemo(
     () => MOCK_COURSES.find((c) => c.id === courseId) ?? MOCK_COURSES[0],
     [courseId]
   );
+
+  const [isEnrolled, setIsEnrolled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem(`learnnow_enrolled_${course.id}`) === 'true';
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setIsEnrolled(window.localStorage.getItem(`learnnow_enrolled_${course.id}`) === 'true');
+  }, [course.id]);
+
+  const handleEnrollForFree = () => {
+    addToCart(course);
+    setIsEnrolled(true);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(`learnnow_enrolled_${course.id}`, 'true');
+    }
+  };
 
   const related = useMemo(
     () => MOCK_COURSES.filter((c) => c.id !== course.id).slice(0, 3),
@@ -128,15 +196,15 @@ export const CourseDetailPage: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900"
+      className="min-h-screen bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 dark:from-[#071a2b] dark:via-[#071a2b] dark:to-[#0c243b]"
     >
-      {/* Compact, High-Craft Light Course Hero */}
-      <section className="relative overflow-hidden border-b border-emerald-900/10 dark:border-slate-800 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-emerald-100/80 via-white to-teal-50/70 dark:from-emerald-950/60 dark:via-slate-950 dark:to-slate-900 py-8 sm:py-10 px-6">
-        <div className="pointer-events-none absolute -top-20 right-10 h-72 w-72 rounded-full bg-emerald-300/30 dark:bg-emerald-500/10 blur-3xl" />
+      {/* Compact, High-Craft Course Hero */}
+      <section className="relative overflow-hidden border-b border-emerald-900/10 dark:border-[#183a59] bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-emerald-100/80 via-white to-teal-50/70 dark:from-[#0c243b] dark:via-[#071a2b] dark:to-[#071a2b] py-8 sm:py-10 px-6">
+        <div className="pointer-events-none absolute -top-20 right-10 h-72 w-72 bg-emerald-300/30 dark:bg-emerald-500/10 blur-3xl" />
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6 items-stretch relative">
           {/* Left Side Card with Heading & Description */}
-          <div className="lg:col-span-8 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-emerald-900/10 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-4">
+          <div className="lg:col-span-8 rounded-none bg-white/95 dark:bg-[#0c243b] border border-emerald-900/10 dark:border-[#183a59] p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
                 <Link to="/courses" className="text-emerald-800 dark:text-emerald-300 hover:underline">
@@ -163,21 +231,21 @@ export const CourseDetailPage: React.FC = () => {
 
               {/* Stats + Qualities Row */}
               <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-900/10 dark:border-slate-700 font-bold text-slate-900 dark:text-white">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-emerald-50/70 dark:bg-[#071a2b] border border-emerald-900/10 dark:border-[#183a59] font-bold text-slate-900 dark:text-white">
                   <Users size={14} className="text-emerald-700 dark:text-emerald-400" />
                   {course.learners.toLocaleString()} learners
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-900/10 dark:border-slate-700 font-bold text-slate-900 dark:text-white">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-emerald-50/70 dark:bg-[#071a2b] border border-emerald-900/10 dark:border-[#183a59] font-bold text-slate-900 dark:text-white">
                   <Star size={14} className="fill-amber-400 text-amber-400" />
                   {course.rating.toFixed(1)} rating
                 </span>
                 {course.isBestSeller && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 font-bold border border-amber-200/80">
+                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-none bg-amber-100 text-amber-950 font-bold border border-amber-200/80">
                     <Sparkles size={13} /> Best Seller
                   </span>
                 )}
                 {course.isTrending && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80">
+                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-none bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80">
                     <TrendingUp size={13} /> Trending Now
                   </span>
                 )}
@@ -185,7 +253,7 @@ export const CourseDetailPage: React.FC = () => {
             </div>
 
             {/* Stacked Metadata Lines (Next Line Each) */}
-            <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/70 border border-emerald-900/10 dark:border-slate-800 px-4 py-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+            <div className="rounded-none bg-slate-50/90 dark:bg-[#071a2b] border border-emerald-900/10 dark:border-[#183a59] px-4 py-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
               <div className="flex items-center gap-2">
                 <UserCheck size={15} className="text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>
@@ -208,56 +276,64 @@ export const CourseDetailPage: React.FC = () => {
           </div>
 
           {/* Compact Framed Enrollment Card */}
-          <aside className="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-emerald-900/15 dark:border-slate-800 shadow-xl shadow-emerald-950/5 overflow-hidden flex flex-col justify-between">
+          <aside className="lg:col-span-4 rounded-none bg-white dark:bg-[#0c243b] border border-emerald-900/15 dark:border-[#183a59] shadow-xl shadow-emerald-950/5 overflow-hidden flex flex-col justify-between">
             <div className="relative h-44 overflow-hidden">
               <img
                 src={course.image}
                 alt={course.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover rounded-none"
               />
-              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#062c22] text-xs font-bold shadow">
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-none bg-white/95 text-[#062c22] text-xs font-bold shadow">
                 {course.level}
               </span>
             </div>
             <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-              <div className="flex items-baseline justify-between">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
-                    ${course.price}
-                  </span>
-                  <span className="text-sm line-through text-slate-400">
-                    ${course.originalPrice}
+              <div className="space-y-2">
+                <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
+                      ${course.price}
+                    </span>
+                    <span className="text-sm line-through text-slate-400">
+                      ${course.originalPrice}
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    {course.duration}
                   </span>
                 </div>
-                <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                  {course.duration}
-                </span>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                  {course.description}
+                </p>
               </div>
 
-              <div className="space-y-2.5 pt-1">
+              <div className="pt-1 space-y-2.5">
                 <button
-                  onClick={() => addToCart(course)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#062c22] hover:bg-emerald-800 text-white font-bold text-sm transition shadow-md"
+                  type="button"
+                  onClick={handleEnrollForFree}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-[#062c22] hover:bg-emerald-800 text-white font-bold text-sm transition shadow-md"
                 >
-                  <ShoppingCart size={16} /> Add to Cart
+                  <ShoppingCart size={16} /> {isEnrolled ? 'Enrolled for free' : 'Enroll for free'}
                 </button>
 
-                <Link
-                  to="/learn/lesson-1"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl border border-emerald-900/15 dark:border-slate-700 bg-emerald-50/70 dark:bg-slate-800/70 hover:bg-emerald-100/80 text-[#062c22] dark:text-emerald-200 font-semibold text-sm transition"
-                >
-                  <PlayCircle size={16} /> Preview Video Lab
-                </Link>
+                {isEnrolled && (
+                  <Link
+                    to={`/learn/w1-d1?course=${encodeURIComponent(course.id)}`}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-md"
+                  >
+                    <PlayCircle size={16} /> Start learning
+                  </Link>
+                )}
               </div>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Main Light Content Sections */}
+      {/* Main Content Sections */}
       <section className="max-w-7xl mx-auto px-6 py-10 space-y-10">
         {/* What You Will Learn */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
             <Award size={15} /> Learning Outcomes
           </div>
@@ -268,7 +344,7 @@ export const CourseDetailPage: React.FC = () => {
             {course.outcomes.map((item) => (
               <div
                 key={item}
-                className="p-4 rounded-2xl bg-emerald-50/50 dark:bg-slate-800/60 border border-emerald-900/10 dark:border-slate-700/70 flex items-start gap-3"
+                className="p-4 rounded-none bg-emerald-50/50 dark:bg-[#071a2b] border border-emerald-900/10 dark:border-[#183a59] flex items-start gap-3"
               >
                 <CheckCircle2 className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" size={18} />
                 <span className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-snug">
@@ -280,7 +356,7 @@ export const CourseDetailPage: React.FC = () => {
         </div>
 
         {/* Skills You Will Learn */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
             <Sparkles size={15} /> Core Competencies
           </div>
@@ -291,7 +367,7 @@ export const CourseDetailPage: React.FC = () => {
             {skillsToLearn.map((skill) => (
               <span
                 key={skill}
-                className="px-4 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border border-emerald-900/10 dark:border-emerald-800/50 text-sm font-semibold"
+                className="px-4 py-2 rounded-none bg-emerald-50 dark:bg-[#071a2b] text-emerald-900 dark:text-emerald-200 border border-emerald-900/10 dark:border-[#183a59] text-sm font-semibold"
               >
                 {skill}
               </span>
@@ -300,9 +376,9 @@ export const CourseDetailPage: React.FC = () => {
         </div>
 
         {/* Tools You Will Learn */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
-            <Wrench size={15} /> Stack & Labs
+            <Wrench size={15} /> Stack &amp; Labs
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">
             Tools you will learn
@@ -311,9 +387,9 @@ export const CourseDetailPage: React.FC = () => {
             {toolsToLearn.map((tool) => (
               <div
                 key={tool}
-                className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 flex items-center gap-3"
+                className="rounded-none border border-slate-200/80 dark:border-[#183a59] bg-slate-50/80 dark:bg-[#071a2b] p-4 flex items-center gap-3"
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" />
+                <span className="h-2.5 w-2.5 bg-emerald-600 shrink-0" />
                 <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{tool}</span>
               </div>
             ))}
@@ -321,7 +397,7 @@ export const CourseDetailPage: React.FC = () => {
         </div>
 
         {/* This Course Includes */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
             <Layers size={15} /> Program Package
           </div>
@@ -332,9 +408,9 @@ export const CourseDetailPage: React.FC = () => {
             {includedPerks.map((perk) => (
               <div
                 key={perk}
-                className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 flex items-center gap-3"
+                className="rounded-none border border-slate-200/80 dark:border-[#183a59] bg-slate-50/80 dark:bg-[#071a2b] p-4 flex items-center gap-3"
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="h-2.5 w-2.5 bg-emerald-500 shrink-0" />
                 <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{perk}</span>
               </div>
             ))}
@@ -342,7 +418,7 @@ export const CourseDetailPage: React.FC = () => {
         </div>
 
         {/* Course Content Weekly Syllabus */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">
@@ -363,15 +439,15 @@ export const CourseDetailPage: React.FC = () => {
               return (
                 <div
                   key={week.week}
-                  className="rounded-2xl border border-emerald-900/10 dark:border-slate-800 bg-gradient-to-r from-emerald-50/40 to-white dark:from-slate-900 dark:to-slate-900 overflow-hidden"
+                  className="rounded-none border border-emerald-900/10 dark:border-[#183a59] bg-gradient-to-r from-emerald-50/40 to-white dark:from-[#071a2b] dark:to-[#071a2b] overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenWeek(isOpen ? null : week.week)}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-emerald-50/60 dark:hover:bg-slate-800/60 transition"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-emerald-50/60 dark:hover:bg-[#0c243b]/80 transition"
                   >
                     <div className="flex items-start sm:items-center gap-4">
-                      <span className="h-10 w-10 rounded-2xl bg-[#062c22] text-emerald-300 font-bold text-sm flex items-center justify-center shrink-0">
+                      <span className="h-10 w-10 rounded-none bg-[#062c22] text-emerald-300 font-bold text-sm flex items-center justify-center shrink-0">
                         W{week.week}
                       </span>
                       <div>
@@ -401,11 +477,11 @@ export const CourseDetailPage: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-4 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 bg-white dark:bg-slate-950/50">
+                    <div className="px-5 pb-4 pt-3 border-t border-slate-100 dark:border-[#183a59] space-y-2 bg-white dark:bg-[#071a2b]">
                       {week.days.map((d) => (
                         <div
                           key={d.day}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 bg-slate-50 dark:bg-slate-900 text-sm"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-none px-4 py-2.5 bg-slate-50 dark:bg-[#0c243b] text-sm"
                         >
                           <span className="text-slate-700 dark:text-slate-200">
                             <strong className="text-emerald-800 dark:text-emerald-400">{d.day}:</strong>{' '}
@@ -425,7 +501,7 @@ export const CourseDetailPage: React.FC = () => {
         </div>
 
         {/* Details to Know */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
             <BookOpen size={15} /> Course Overview
           </div>
@@ -436,7 +512,7 @@ export const CourseDetailPage: React.FC = () => {
             {detailsToKnow.map((row) => (
               <div
                 key={row.label}
-                className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4"
+                className="rounded-none border border-slate-200/80 dark:border-[#183a59] bg-slate-50/80 dark:bg-[#071a2b] p-4"
               >
                 <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {row.label}
@@ -447,6 +523,79 @@ export const CourseDetailPage: React.FC = () => {
               </div>
             ))}
           </dl>
+        </div>
+
+        {/* Testimonials */}
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
+            <Quote size={15} /> Learner Reviews
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">
+            Testimonials
+          </h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {COURSE_TESTIMONIALS.map((item) => (
+              <blockquote
+                key={item.name}
+                className="rounded-none border border-slate-200/80 dark:border-[#183a59] bg-slate-50/80 dark:bg-[#071a2b] p-5 flex flex-col justify-between gap-4"
+              >
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  “{item.quote}”
+                </p>
+                <footer className="pt-3 border-t border-slate-200/70 dark:border-[#183a59] flex items-center justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-bold text-slate-900 dark:text-white">{item.name}</div>
+                    <div className="text-xs text-emerald-700 dark:text-emerald-400">{item.role}</div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <Star size={13} className="fill-amber-400 text-amber-400" />
+                    {item.rating}
+                  </span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+
+        {/* Frequently Asked Questions */}
+        <div className="rounded-none bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400 mb-1.5">
+            <HelpCircle size={15} /> Support &amp; Enrollment
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">
+            Frequently asked questions
+          </h2>
+          <div className="space-y-3">
+            {COURSE_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className="rounded-none border border-slate-200/80 dark:border-[#183a59] bg-slate-50/80 dark:bg-[#071a2b] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-emerald-50/60 dark:hover:bg-[#0c243b]/70 transition"
+                  >
+                    <span className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`text-slate-500 transition-transform shrink-0 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-2 border-t border-slate-200/70 dark:border-[#183a59] text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* More Courses */}

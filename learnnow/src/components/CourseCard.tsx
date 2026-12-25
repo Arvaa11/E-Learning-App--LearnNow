@@ -1,19 +1,18 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Star, Users, Sparkles, ArrowUpRight } from 'lucide-react';
 import type { Course } from '../types';
-import { useAppStore } from '../store/useAppStore';
 
 export const CourseCardSkeleton: React.FC = () => (
-  <div className="rounded-none border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-pulse">
+  <div className="rounded-none border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071a2b] overflow-hidden animate-pulse">
     <div className="p-2.5 pb-0">
-      <div className="h-52 bg-slate-200 dark:bg-slate-800 rounded-none" />
+      <div className="h-52 bg-slate-200 dark:bg-[#0c243b] rounded-none" />
     </div>
     <div className="p-6 space-y-3">
-      <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
-      <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
-      <div className="h-10 bg-slate-200 dark:bg-slate-800 rounded-none w-full mt-4" />
+      <div className="h-5 bg-slate-200 dark:bg-[#0c243b] rounded w-3/4" />
+      <div className="h-4 bg-slate-200 dark:bg-[#0c243b] rounded w-1/2" />
+      <div className="h-10 bg-slate-200 dark:bg-[#0c243b] rounded-none w-full mt-4" />
     </div>
   </div>
 );
@@ -22,17 +21,17 @@ export const CourseCard: React.FC<{ course: Course; featured?: boolean }> = ({
   course,
   featured = false,
 }) => {
-  const addToCart = useAppStore((s) => s.addToCart);
+  const navigate = useNavigate();
   const discount = Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100);
 
   return (
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className={`group h-full rounded-none border bg-white dark:bg-slate-900 overflow-hidden flex flex-col transition-shadow ${
+      className={`group h-full rounded-none border bg-white dark:bg-[#071a2b] overflow-hidden flex flex-col transition-shadow ${
         featured
           ? 'border-emerald-500/40 shadow-xl shadow-emerald-950/10 ring-1 ring-emerald-500/20'
-          : 'border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl'
+          : 'border-slate-200/90 dark:border-[#183a59] shadow-sm hover:shadow-xl'
       }`}
     >
       <div className="p-2.5 pb-0 shrink-0">
@@ -76,7 +75,7 @@ export const CourseCard: React.FC<{ course: Course; featured?: boolean }> = ({
             {course.subfield} • {course.instructor}
           </p>
           <Link to={`/courses/${course.id}`}>
-            <h3 className="font-display font-bold text-xl leading-snug min-h-[3.5rem] line-clamp-2 text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+            <h3 className="font-display font-bold text-xl leading-snug min-h-[3.5rem] line-clamp-2 text-slate-900 dark:text-white group-hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
               {course.title}
             </h3>
           </Link>
@@ -98,7 +97,7 @@ export const CourseCard: React.FC<{ course: Course; featured?: boolean }> = ({
           </div>
         </div>
 
-        <div className="mt-auto shrink-0 flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="mt-auto shrink-0 flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-[#183a59]">
           <div className="flex items-baseline gap-2 shrink-0">
             <span className="text-xs line-through text-slate-400">${course.originalPrice}</span>
             <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -107,7 +106,7 @@ export const CourseCard: React.FC<{ course: Course; featured?: boolean }> = ({
           </div>
           <button
             type="button"
-            onClick={() => addToCart(course)}
+            onClick={() => navigate(`/courses/${course.id}`)}
             className="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-none bg-[#062c22] hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition shadow-sm"
           >
             Enroll Course
