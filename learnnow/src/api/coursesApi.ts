@@ -1,19 +1,26 @@
 import type { Course } from '../types';
 import {
   CUSTOM_COURSE_IMAGES,
+  CUSTOM_COURSE_VIDEOS,
   DEFAULT_COURSE_IMAGE,
+  DEFAULT_COURSE_VIDEO,
   resolveCourseImage,
+  resolveCourseVideo,
 } from './courseImages';
 
 export const FALLBACK_COURSE_IMAGE = DEFAULT_COURSE_IMAGE;
+export const FALLBACK_COURSE_VIDEO = DEFAULT_COURSE_VIDEO;
 
 /**
- * Single source of truth for course image URLs.
- * Edit `CUSTOM_COURSE_IMAGES` in `courseImages.ts` (or paste https:// URLs there).
+ * Single source of truth for course image and video URLs.
+ * Edit `CUSTOM_COURSE_IMAGES` / `CUSTOM_COURSE_VIDEOS` in `courseImages.ts`.
  */
 export const MOCK_COURSE_IMAGE_URLS = CUSTOM_COURSE_IMAGES;
+export const MOCK_COURSE_VIDEO_URLS = CUSTOM_COURSE_VIDEOS;
 
-const RAW_MOCK_COURSES: Course[] = [
+type RawCourse = Omit<Course, 'videoUrl'> & { videoUrl?: string };
+
+const RAW_MOCK_COURSES: RawCourse[] = [
   {
     id: 'ai-agents-101',
     title: 'Applied AI Agents & LLM Systems',
@@ -27,6 +34,7 @@ const RAW_MOCK_COURSES: Course[] = [
     isBestSeller: true,
     isTrending: true,
     image: MOCK_COURSE_IMAGE_URLS['ai-agents-101'],
+    videoUrl: MOCK_COURSE_VIDEO_URLS['ai-agents-101'],
     duration: '8 Weeks',
     level: 'Intermediate',
     createdAt: '2026-10-01',
@@ -77,6 +85,7 @@ const RAW_MOCK_COURSES: Course[] = [
     isBestSeller: true,
     isTrending: true,
     image: MOCK_COURSE_IMAGE_URLS['react-ts-arch'],
+    videoUrl: MOCK_COURSE_VIDEO_URLS['react-ts-arch'],
     duration: '6 Weeks',
     level: 'Intermediate',
     createdAt: '2026-09-15',
@@ -116,6 +125,7 @@ const RAW_MOCK_COURSES: Course[] = [
     isBestSeller: false,
     isTrending: true,
     image: MOCK_COURSE_IMAGE_URLS['data-analytics-py'],
+    videoUrl: MOCK_COURSE_VIDEO_URLS['data-analytics-py'],
     duration: '5 Weeks',
     level: 'Beginner',
     createdAt: '2026-11-05',
@@ -154,6 +164,7 @@ const RAW_MOCK_COURSES: Course[] = [
     isBestSeller: true,
     isTrending: false,
     image: MOCK_COURSE_IMAGE_URLS['design-systems-figma'],
+    videoUrl: MOCK_COURSE_VIDEO_URLS['design-systems-figma'],
     duration: '4 Weeks',
     level: 'Beginner',
     createdAt: '2026-08-20',
@@ -192,6 +203,7 @@ const RAW_MOCK_COURSES: Course[] = [
     isBestSeller: false,
     isTrending: true,
     image: MOCK_COURSE_IMAGE_URLS['ai-product-strategy'],
+    videoUrl: MOCK_COURSE_VIDEO_URLS['ai-product-strategy'],
     duration: '4 Weeks',
     level: 'Beginner',
     createdAt: '2026-11-20',
@@ -218,16 +230,17 @@ const RAW_MOCK_COURSES: Course[] = [
   },
 ];
 
-const withResolvedImage = (course: Course): Course => ({
+const withResolvedMedia = (course: RawCourse): Course => ({
   ...course,
   image: resolveCourseImage(course.id, course.image || FALLBACK_COURSE_IMAGE),
+  videoUrl: resolveCourseVideo(course.id, course.videoUrl || FALLBACK_COURSE_VIDEO),
 });
 
-export const MOCK_COURSES: Course[] = RAW_MOCK_COURSES.map(withResolvedImage);
+export const MOCK_COURSES: Course[] = RAW_MOCK_COURSES.map(withResolvedMedia);
 
 export async function fetchCourseById(id: string): Promise<Course | undefined> {
   const found = MOCK_COURSES.find((c) => c.id === id);
-  return found ? withResolvedImage(found) : undefined;
+  return found ? withResolvedMedia(found) : undefined;
 }
 
 export interface FetchCoursesParams {
@@ -245,7 +258,7 @@ export async function fetchCoursesPage(params: FetchCoursesParams): Promise<{
 }> {
   await new Promise((r) => setTimeout(r, 450));
 
-  let filtered = MOCK_COURSES.map(withResolvedImage);
+  let filtered = MOCK_COURSES.map(withResolvedMedia);
 
   if (params.category && params.category !== 'All') {
     filtered = filtered.filter((c) => c.category === params.category);

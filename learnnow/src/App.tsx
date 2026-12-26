@@ -14,7 +14,6 @@ const CourseDetailPage = lazy(() =>
 const CourseLearnPage = lazy(() =>
   import('./pages/CourseLearnPage').then((m) => ({ default: m.CourseLearnPage }))
 );
-const QuizPage = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -50,7 +49,6 @@ export default function App() {
                   <Route path="/learn" element={<CourseLearnPage />} />
                   <Route path="/learn/:lessonId" element={<CourseLearnPage />} />
                   <Route path="/learn/video/:videoId" element={<CourseLearnPage />} />
-                  <Route path="/quiz" element={<QuizPage />} />
                   <Route path="*" element={<Navigate to="/courses" replace />} />
                 </Routes>
               </Suspense>
