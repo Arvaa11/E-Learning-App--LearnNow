@@ -18,6 +18,8 @@ export interface Course {
   isBestSeller: boolean;
   isTrending: boolean;
   image: string;
+  videoUrl: string;
+  tags?: string[];
   duration: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   createdAt: string;
