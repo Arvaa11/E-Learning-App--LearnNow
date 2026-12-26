@@ -1,22 +1,29 @@
 export const CUSTOM_COURSE_IMAGES: Record<string, string> = {
-  // Primary course IDs from MOCK_COURSES
-  'ai-agents-101': ' /AIML.jfif',
-  'react-ts-arch': ' /React Server.jfif',
-  'data-analytics-py': ' /Data Scientist.jfif',
-  'design-systems-figma': ' /design system.jfif',
-  'ai-product-strategy': ' /analysis.jfif',
+  // Primary course IDs (match exact filenames in public/courses/, or paste external https:// URLs)
+  'ai-agents-101': '/courses/AIML.jfif',
+  'react-ts-arch': '/courses/React Server.jfif',
+  'data-analytics-py': '/courses/Data Scientist.jfif',
+  'design-systems-figma': '/courses/design system.jfif',
+  'ai-product-strategy': '/courses/analysis.jfif',
 
-  // Optional legacy / numbered aliases
-  'course-1': '/AIML.jfif',
-  'course-2': ' /React Server.jfif',
-  'course-3': ' /Data Scientist.jfif',
-  'course-4': ' /design system.jfif',
-  'course-5': ' /analysis.jfif',
-  'course-6': ' /AIML.jfif',
-  'course-7': ' /React Server.jfif',
-  'course-8': ' /Data Scientist.jfif',
+  // Aliases
+  'course-1': '/courses/AIML.jfif',
+  'course-2': '/courses/React Server.jfif',
+  'course-3': '/courses/Data Scientist.jfif',
+  'course-4': '/courses/design system.jfif',
+  'course-5': '/courses/analysis.jfif',
+  'course-6': '/courses/course-6.jpg',
+  'course-7': '/courses/course-7.jpg',
+  'course-8': '/courses/course-8.jpg',
 };
 
-export function resolveCourseImage(courseId: string, fallbackImage: string): string {
-  return CUSTOM_COURSE_IMAGES[courseId] ?? fallbackImage;
+export const DEFAULT_COURSE_IMAGE = '/courses/AIML.jfif';
+
+export function resolveCourseImage(courseId: string, fallbackImage?: string): string {
+  const custom = CUSTOM_COURSE_IMAGES[courseId]?.trim();
+  if (custom) {
+    return encodeURI(custom);
+  }
+  const trimmed = fallbackImage?.trim();
+  return trimmed && trimmed.length > 0 ? encodeURI(trimmed) : encodeURI(DEFAULT_COURSE_IMAGE);
 }

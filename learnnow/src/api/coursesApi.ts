@@ -1,20 +1,19 @@
 import type { Course } from '../types';
-import { resolveCourseImage } from './courseImages';
+import {
+  CUSTOM_COURSE_IMAGES,
+  DEFAULT_COURSE_IMAGE,
+  resolveCourseImage,
+} from './courseImages';
 
-export const FALLBACK_COURSE_IMAGE = '/courses/fallback.jpg';
+export const FALLBACK_COURSE_IMAGE = DEFAULT_COURSE_IMAGE;
 
 /**
- * Drop your own pictures inside `public/courses/` and update the filenames below.
+ * Single source of truth for course image URLs.
+ * Edit `CUSTOM_COURSE_IMAGES` in `courseImages.ts` (or paste https:// URLs there).
  */
-export const MOCK_COURSE_IMAGE_URLS: Record<string, string> = {
-  'ai-agents-101': '/courses/ai-agents.jpg',
-  'react-ts-arch': '/courses/react-ts.jpg',
-  'data-analytics-py': '/courses/data-analytics.jpg',
-  'design-systems-figma': '/courses/design-systems.jpg',
-  'ai-product-strategy': '/courses/ai-product.jpg',
-};
+export const MOCK_COURSE_IMAGE_URLS = CUSTOM_COURSE_IMAGES;
 
-export const MOCK_COURSES: Course[] = [
+const RAW_MOCK_COURSES: Course[] = [
   {
     id: 'ai-agents-101',
     title: 'Applied AI Agents & LLM Systems',
@@ -219,6 +218,18 @@ export const MOCK_COURSES: Course[] = [
   },
 ];
 
+const withResolvedImage = (course: Course): Course => ({
+  ...course,
+  image: resolveCourseImage(course.id, course.image || FALLBACK_COURSE_IMAGE),
+});
+
+export const MOCK_COURSES: Course[] = RAW_MOCK_COURSES.map(withResolvedImage);
+
+export async function fetchCourseById(id: string): Promise<Course | undefined> {
+  const found = MOCK_COURSES.find((c) => c.id === id);
+  return found ? withResolvedImage(found) : undefined;
+}
+
 export interface FetchCoursesParams {
   page: number;
   category: string;
@@ -234,10 +245,7 @@ export async function fetchCoursesPage(params: FetchCoursesParams): Promise<{
 }> {
   await new Promise((r) => setTimeout(r, 450));
 
-  let filtered = MOCK_COURSES.map((course) => ({
-    ...course,
-    image: resolveCourseImage(course.id, course.image || FALLBACK_COURSE_IMAGE),
-  }));
+  let filtered = MOCK_COURSES.map(withResolvedImage);
 
   if (params.category && params.category !== 'All') {
     filtered = filtered.filter((c) => c.category === params.category);

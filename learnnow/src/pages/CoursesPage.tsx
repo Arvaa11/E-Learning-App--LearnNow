@@ -17,7 +17,7 @@ import {
 import { fetchCoursesPage } from '../api/coursesApi';
 import { CourseCard, CourseCardSkeleton } from '../components/CourseCard';
 
-const HERO_IMAGE_SRC = '/hero-img.jpg';
+const HERO_IMAGE_SRC = '/courses/courses-hero.jpg';
 
 const PLATFORM_HIGHLIGHTS = [
   {
@@ -182,48 +182,53 @@ export const CoursesPage: React.FC = () => {
   );
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="overflow-x-clip"
+    >
       {/* Hero matching HomePage: Full-Bleed Cover Image & Dark-Left to Light-Right Gradient */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-[#062c22] via-[#062c22]/85 to-emerald-50/20 text-white min-h-[34rem] lg:min-h-[38rem] flex items-center">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#062c22] via-[#062c22]/85 to-emerald-50/20 text-white min-h-[28rem] sm:min-h-[34rem] lg:min-h-[38rem] flex items-center">
         <img
           src={HERO_IMAGE_SRC}
           alt="Students collaborating on laptops"
           className="absolute inset-0 h-full w-full object-cover object-center bg-slate-900 rounded-none"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#062c22] via-[#062c22]/75 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#062c22] via-[#062c22]/80 sm:via-[#062c22]/75 to-[#062c22]/30 sm:to-transparent"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto grid lg:grid-cols-12 items-end gap-8 px-6 py-20 lg:py-24">
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <span className="inline-flex w-fit items-center gap-2 px-3.5 py-1.5 rounded-none bg-emerald-900/90 border border-emerald-600/40 text-emerald-200 text-xs font-semibold tracking-wide">
+        <div className="relative z-10 w-full max-w-7xl mx-auto grid lg:grid-cols-12 items-end gap-6 sm:gap-8 px-4 sm:px-6 py-12 sm:py-20 lg:py-24">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-6">
+            <span className="inline-flex w-fit items-center gap-2 px-3 py-1.5 rounded-none bg-emerald-900/90 border border-emerald-600/40 text-emerald-200 text-xs font-semibold tracking-wide">
               <Sparkles size={14} className="text-amber-300" /> Full Course Catalog
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
               Explore courses &amp; <span className="text-emerald-300 italic">enroll now</span>.
             </h1>
-            <p className="text-emerald-100/85 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="text-emerald-100/85 text-sm sm:text-lg max-w-xl leading-relaxed">
               Shareable URL filters, debounced search, and infinite scroll powered by TanStack Query.
             </p>
-            <div className="flex flex-wrap gap-8 pt-1 text-sm">
+            <div className="flex flex-wrap gap-6 sm:gap-8 pt-1 text-sm">
               <div>
-                <strong className="text-2xl block">120+</strong>
+                <strong className="text-xl sm:text-2xl block">120+</strong>
                 <span className="text-emerald-100/80">Courses</span>
               </div>
               <div>
-                <strong className="text-2xl block">48K+</strong>
+                <strong className="text-xl sm:text-2xl block">48K+</strong>
                 <span className="text-emerald-100/80">Learners</span>
               </div>
               <div>
-                <strong className="text-2xl block">4.8★</strong>
+                <strong className="text-xl sm:text-2xl block">4.8★</strong>
                 <span className="text-emerald-100/80">Avg Rating</span>
               </div>
             </div>
-            <div className="flex flex-wrap gap-4 pt-1">
+            <div className="flex flex-wrap gap-3 sm:gap-4 pt-1">
               <a
                 href="#catalog"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-none bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold transition shadow-lg shadow-emerald-950/40"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold transition shadow-lg shadow-emerald-950/40"
               >
                 Browse Catalog <ArrowRight size={18} />
               </a>
@@ -231,15 +236,15 @@ export const CoursesPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 flex lg:justify-end">
-            <div className="w-full max-w-md flex items-center justify-between gap-3 rounded-none bg-[#071a2b]/85 backdrop-blur-md border border-white/15 px-4 py-3">
-              <div className="flex items-center gap-2.5">
+            <div className="w-full max-w-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-none bg-[#071a2b]/85 backdrop-blur-md border border-white/15 px-4 py-3">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <Award className="text-amber-300 shrink-0" size={20} />
-                <div>
-                  <p className="text-xs font-bold text-white">Books &amp; Guided Tracks</p>
-                  <p className="text-[11px] text-emerald-200">Verified syllabi &amp; instant access</p>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-white truncate">Books &amp; Guided Tracks</p>
+                  <p className="text-[11px] text-emerald-200 truncate">Verified syllabi &amp; instant access</p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-none bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">
+              <span className="px-2.5 py-1 rounded-none bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold shrink-0">
                 2026 Syllabus
               </span>
             </div>
@@ -247,15 +252,15 @@ export const CoursesPage: React.FC = () => {
         </div>
       </section>
 
-      <div id="catalog" className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex flex-wrap gap-3 items-center justify-between mb-8">
-          <div className="flex flex-wrap gap-2">
+      <div id="catalog" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 lg:items-center justify-between mb-6 sm:mb-8">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:flex-wrap">
             {['All', 'AI & ML', 'Web Dev', 'Data Science', 'UI/UX Design', 'Business'].map((cat) => (
               <button
                 type="button"
                 key={cat}
                 onClick={() => updateFilter('category', cat)}
-                className={`px-4 py-2 rounded-none text-sm font-medium transition ${
+                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-none text-xs sm:text-sm font-medium transition ${
                   category === cat
                     ? 'bg-emerald-700 text-white'
                     : 'bg-white dark:bg-[#0c243b] border border-slate-200 dark:border-[#183a59]'
@@ -266,18 +271,20 @@ export const CoursesPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto">
             <input
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search courses..."
-              className="px-4 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
+              aria-label="Search courses"
+              className="w-full px-3.5 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
             />
             <select
               value={sort}
               onChange={(e) => updateFilter('sort', e.target.value)}
-              className="px-3 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
+              aria-label="Sort courses"
+              className="w-full px-3 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
             >
               <option value="popular">Popular</option>
               <option value="newest">Newest</option>
@@ -287,7 +294,8 @@ export const CoursesPage: React.FC = () => {
             <select
               value={String(minRating)}
               onChange={(e) => updateFilter('minRating', e.target.value)}
-              className="px-3 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
+              aria-label="Minimum rating"
+              className="w-full px-3 py-2 rounded-none border bg-white dark:bg-[#0c243b] border-slate-200 dark:border-[#183a59] text-sm"
             >
               <option value="0">All Ratings</option>
               <option value="4.5">4.5★ &amp; up</option>
@@ -297,15 +305,17 @@ export const CoursesPage: React.FC = () => {
         </div>
 
         {isLoading && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div className="no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-2 sm:pb-0">
             {Array.from({ length: 6 }).map((_, i) => (
-              <CourseCardSkeleton key={i} />
+              <div key={i} className="w-[82vw] max-w-[20rem] sm:w-auto sm:max-w-none shrink-0 sm:shrink snap-start min-w-0">
+                <CourseCardSkeleton />
+              </div>
             ))}
           </div>
         )}
 
         {isError && (
-          <div className="text-center py-16 bg-white dark:bg-[#0c243b] rounded-none border border-red-200 dark:border-red-900/50">
+          <div className="text-center py-14 px-4 bg-white dark:bg-[#0c243b] rounded-none border border-red-200 dark:border-red-900/50">
             <p className="text-red-600 dark:text-red-400 font-medium mb-4">
               Failed to load courses. Please try again.
             </p>
@@ -320,7 +330,7 @@ export const CoursesPage: React.FC = () => {
         )}
 
         {!isLoading && !isError && allCourses.length === 0 && (
-          <div className="text-center py-16 text-slate-500 dark:text-slate-300">
+          <div className="text-center py-14 px-4 text-slate-500 dark:text-slate-300">
             <p className="text-lg font-medium">No courses match your filters.</p>
             <button
               type="button"
@@ -332,18 +342,18 @@ export const CoursesPage: React.FC = () => {
           </div>
         )}
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-2 sm:pb-0">
           {allCourses.map((course) => (
             <div
               key={course.id}
-              className="rounded-none p-2 bg-white dark:bg-[#0c243b] border border-slate-200/80 dark:border-[#183a59] shadow-sm hover:shadow-xl transition-all duration-300 [&_img]:!rounded-none"
+              className="w-[82vw] max-w-[20rem] sm:w-auto sm:max-w-none shrink-0 sm:shrink snap-start min-w-0 rounded-none p-2 bg-white dark:bg-[#0c243b] border border-slate-200/80 dark:border-[#183a59] shadow-sm hover:shadow-xl transition-all duration-300 [&_img]:!rounded-none"
             >
               <CourseCard course={course} />
             </div>
           ))}
         </div>
 
-        <div ref={loadMoreRef} className="h-16 flex items-center justify-center mt-6">
+        <div ref={loadMoreRef} className="h-14 sm:h-16 flex items-center justify-center mt-4 sm:mt-6">
           {isFetchingNextPage && (
             <span className="text-sm text-slate-500 dark:text-slate-400">
               Loading more courses...
@@ -352,18 +362,18 @@ export const CoursesPage: React.FC = () => {
         </div>
       </div>
 
-    {/* Platform Highlights — Bright Green Band (shifts to navy in dark mode) */}
-      <section className="bg-gradient-to-r from-[#0f5132] via-emerald-700 to-[#0f5132] dark:from-[#071a2b] dark:via-[#0c243b] dark:to-[#071a2b] border-y border-emerald-600/40 dark:border-[#183a59] py-12 px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-5">
+      {/* Platform Highlights — Bright Green Band (shifts to navy in dark mode) */}
+      <section className="bg-gradient-to-r from-[#0f5132] via-emerald-700 to-[#0f5132] dark:from-[#071a2b] dark:via-[#0c243b] dark:to-[#071a2b] border-y border-emerald-600/40 dark:border-[#183a59] py-10 sm:py-12 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-2 md:pb-0">
           {PLATFORM_HIGHLIGHTS.map(({ icon: Icon, text }, idx) => (
             <div
               key={text}
-              className="group rounded-none bg-emerald-50 dark:bg-[#0c243b] border border-emerald-200 dark:border-[#183a59] p-6 shadow-md hover:border-white hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-4"
+              className="w-[82vw] max-w-[21rem] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group min-w-0 rounded-none bg-emerald-50 dark:bg-[#0c243b] border border-emerald-200 dark:border-[#183a59] p-5 sm:p-6 shadow-md hover:border-white hover:-translate-y-0.5 transition-all duration-300 flex items-start gap-3.5 sm:gap-4"
             >
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-none bg-[#062c22] dark:bg-emerald-500/15 border border-emerald-700/30 dark:border-emerald-400/30 text-emerald-300 font-bold">
-                <Icon size={22} />
+              <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-none bg-[#062c22] dark:bg-emerald-500/15 border border-emerald-700/30 dark:border-emerald-400/30 text-emerald-300 font-bold">
+                <Icon size={20} />
               </span>
-              <div className="space-y-1">
+              <div className="space-y-1 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-800 dark:text-emerald-300">
                   0{idx + 1} • Why LearnNow
                 </span>
@@ -377,14 +387,14 @@ export const CoursesPage: React.FC = () => {
       </section>
 
       {/* Popular Experts Section */}
-      <section className="bg-white dark:bg-[#0c243b] border-b border-slate-200/80 dark:border-[#183a59] py-16 px-6">
+      <section className="bg-white dark:bg-[#0c243b] border-b border-slate-200/80 dark:border-[#183a59] py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
                 Faculty &amp; Practitioners
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
+              <h2 className="text-2xl sm:text-4xl font-bold mt-1.5 sm:mt-2 text-slate-900 dark:text-white">
                 Popular experts
               </h2>
               <p className="text-slate-600 dark:text-slate-400 mt-1.5 text-sm sm:text-base">
@@ -394,35 +404,35 @@ export const CoursesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSelectExpert('')}
-              className="text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="w-fit text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
             >
               View all instructors
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none pb-2 lg:pb-0">
             {POPULAR_EXPERTS.map((expert) => (
               <button
                 type="button"
                 key={expert.name}
                 onClick={() => handleSelectExpert(expert.name)}
-                className="group text-left rounded-none p-6 bg-slate-50 dark:bg-[#071a2b] border border-slate-200/90 dark:border-[#183a59] hover:border-emerald-500/60 hover:shadow-xl transition-all duration-300 flex flex-col justify-between gap-5"
+                className="w-[78vw] max-w-[19rem] sm:w-[19rem] lg:w-auto lg:max-w-none shrink-0 lg:shrink snap-start group min-w-0 text-left rounded-none p-5 sm:p-6 bg-slate-50 dark:bg-[#071a2b] border border-slate-200/90 dark:border-[#183a59] hover:border-emerald-500/60 hover:shadow-xl transition-all duration-300 flex flex-col justify-between gap-5"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-none bg-[#062c22] text-emerald-300 font-display font-bold text-base border border-emerald-500/30">
+                    <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-none bg-[#062c22] text-emerald-300 font-display font-bold text-sm sm:text-base border border-emerald-500/30">
                       {expert.initials}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-none bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-none bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 shrink-0">
                       <Star size={12} className="fill-amber-400 text-amber-400" />
                       {expert.rating}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors truncate">
                     {expert.name}
                   </h3>
-                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
+                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5 truncate">
                     {expert.role}
                   </p>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
@@ -430,12 +440,12 @@ export const CoursesPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-slate-200/80 dark:border-[#183a59] flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
-                  <span className="inline-flex items-center gap-1 font-medium">
-                    <Users size={13} className="text-emerald-600 dark:text-emerald-400" />
-                    {expert.learners} learners
+                <div className="pt-3.5 border-t border-slate-200/80 dark:border-[#183a59] flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1 font-medium truncate">
+                    <Users size={13} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span className="truncate">{expert.learners} learners</span>
                   </span>
-                  <span className="font-bold text-slate-800 dark:text-slate-200">
+                  <span className="font-bold text-slate-800 dark:text-slate-200 shrink-0">
                     {expert.coursesCount} courses
                   </span>
                 </div>
@@ -446,13 +456,13 @@ export const CoursesPage: React.FC = () => {
       </section>
 
       {/* Success Stories Section */}
-      <section className="relative overflow-hidden bg-slate-50 dark:bg-[#071a2b] border-t border-slate-200/80 dark:border-[#183a59] py-20 px-6">
+      <section className="relative overflow-hidden bg-slate-50 dark:bg-[#071a2b] border-t border-slate-200/80 dark:border-[#183a59] py-14 sm:py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
               Success Stories
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold mt-2 text-slate-900 dark:text-white">
               Real learners. Real career outcomes.
             </h2>
             <p className="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
@@ -460,14 +470,14 @@ export const CoursesPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 flex md:grid md:grid-cols-3 gap-5 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-2 md:pb-0">
             {SUCCESS_STORIES.map((story) => (
               <blockquote
                 key={story.name}
-                className="rounded-none p-7 bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] shadow-sm hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-6"
+                className="w-[84vw] max-w-[22rem] md:w-auto md:max-w-none shrink-0 md:shrink snap-start min-w-0 rounded-none p-5 sm:p-7 bg-white dark:bg-[#0c243b] border border-slate-200/90 dark:border-[#183a59] shadow-sm hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5 sm:gap-6"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">
                       <Quote size={18} />
                     </span>
@@ -475,15 +485,15 @@ export const CoursesPage: React.FC = () => {
                       {story.outcome}
                     </span>
                   </div>
-                  <p className="text-slate-700 dark:text-slate-200 text-base leading-relaxed">
+                  <p className="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
                     “{story.quote}”
                   </p>
                 </div>
 
                 <footer className="pt-4 border-t border-slate-100 dark:border-[#183a59] flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-bold text-slate-900 dark:text-white">{story.name}</div>
-                    <div className="text-xs text-emerald-700 dark:text-emerald-300/90 font-medium">
+                  <div className="min-w-0">
+                    <div className="font-bold text-slate-900 dark:text-white truncate">{story.name}</div>
+                    <div className="text-xs text-emerald-700 dark:text-emerald-300/90 font-medium truncate">
                       {story.role} • {story.cohort}
                     </div>
                   </div>
