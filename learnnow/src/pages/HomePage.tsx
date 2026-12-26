@@ -103,6 +103,7 @@ export const HomePage: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
   const dragStartXRef = useRef(0);
   const scrollStartXRef = useRef(0);
+  const didDragRef = useRef(false);
   const resumeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -157,8 +158,14 @@ export const HomePage: React.FC = () => {
   }, [isPaused, isDragging]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, input, select, textarea, [data-no-drag]')) {
+      return;
+    }
+
     const el = trackRef.current;
     if (!el) return;
+    didDragRef.current = false;
     setIsDragging(true);
     setIsPaused(true);
     dragStartXRef.current = e.clientX;
@@ -169,7 +176,11 @@ export const HomePage: React.FC = () => {
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging || !trackRef.current) return;
     const el = trackRef.current;
-    const delta = (e.clientX - dragStartXRef.current) * 1.25;
+    const rawDelta = e.clientX - dragStartXRef.current;
+    if (Math.abs(rawDelta) > 6) {
+      didDragRef.current = true;
+    }
+    const delta = rawDelta * 1.25;
     el.scrollLeft = scrollStartXRef.current - delta;
 
     const halfWidth = el.scrollWidth / 2;
@@ -186,6 +197,9 @@ export const HomePage: React.FC = () => {
     }
     setIsDragging(false);
     pauseAutoScroll(1400);
+    window.setTimeout(() => {
+      didDragRef.current = false;
+    }, 0);
   };
 
   const scrollTrack = (direction: 'left' | 'right') => {
@@ -354,6 +368,12 @@ export const HomePage: React.FC = () => {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
+          onClickCapture={(e) => {
+            if (didDragRef.current) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => {
             if (!isDragging) setIsPaused(false);
